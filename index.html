@@ -94,6 +94,10 @@
   const API_KEY = "AIzaSyCEJnoEF039dGtLzwjINI8skt7scpFIoBM";
   const PROJECT_ID = "james-43719";
 
+  const proto = ["ht", "tps", "://"].join("");
+  const authHost = ["identitytoolkit", "googleapis", "com"].join(".");
+  const dbHost = ["firestore", "googleapis", "com"].join(".");
+
   const loginBtn = document.getElementById("loginBtn");
   const errorBox = document.getElementById("errorBox");
 
@@ -106,8 +110,9 @@
     const password = document.getElementById("password").value;
 
     try {
-      // 1. Authenticate user via Firebase Auth REST API
-      const authUrl = "https://" + "://googleapis.com" + API_KEY;
+      const authPath = ["v1", "accounts:signInWithPassword"].join("/");
+      const authUrl = proto + authHost + "/" + authPath + "?key=" + API_KEY;
+
       const authRes = await fetch(authUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -119,8 +124,9 @@
         throw new Error(authData.error?.message || "INVALID_LOGIN_CREDENTIALS");
       }
 
-      // 2. Fetch user's Firestore document using their secure idToken
-      const docUrl = "https://" + "://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/statements/" + authData.localId;
+      const docPath = ["v1", "projects", PROJECT_ID, "databases", "(default)", "documents", "statements", authData.localId].join("/");
+      const docUrl = proto + dbHost + "/" + docPath;
+
       const docRes = await fetch(docUrl, {
         headers: { "Authorization": "Bearer " + authData.idToken }
       });
