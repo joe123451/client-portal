@@ -90,73 +90,88 @@
   Confidential Account Statement • Need help? Contact support@yourdomain.com
 </footer>
 
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInWithEmailAndPassword, signOut } from "https://gstatic.com";
-  import { getFirestore, doc, getDoc } from "https://gstatic.com";
+<script>
+  const base = "https://" + "://gstatic.com";
+  function loadScript(file) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = base + file;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("Failed to load " + file));
+      document.head.appendChild(s);
+    });
+  }
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCEJnoEF039dGtLzwjINI8skt7scpFIoBM",
-    authDomain: "://firebaseapp.com",
-    projectId: "james-43719",
-    storageBucket: "james-43719.firebasestorage.app",
-    messagingSenderId: "940007956345",
-    appId: "1:940007956345:web:b4d0e2984b50e9fcd799a8"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  const loginCard = document.getElementById("loginCard");
-  const dashboardCard = document.getElementById("dashboardCard");
-  const errorBox = document.getElementById("errorBox");
-  const loginBtn = document.getElementById("loginBtn");
-
-  loginBtn.addEventListener("click", async () => {
-    errorBox.style.display = "none";
-    loginBtn.textContent = "Verifying...";
-    loginBtn.disabled = true;
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+  (async () => {
+    const errorBox = document.getElementById("errorBox");
+    const loginBtn = document.getElementById("loginBtn");
 
     try {
-      const userCred = await signInWithEmailAndPassword(auth, email, password);
-      const snap = await getDoc(doc(db, "statements", userCred.user.uid));
+      await loadScript("firebase-app-compat.js");
+      await loadScript("firebase-auth-compat.js");
+      await loadScript("firebase-firestore-compat.js");
 
-      if (snap.exists()) {
-        const data = snap.data();
-        document.getElementById("holderName").textContent = data.accountHolder || "Escrow Statement";
-        document.getElementById("refId").textContent = data.referenceId || "—";
-        document.getElementById("updatedDate").textContent = data.lastUpdated || "—";
-        document.getElementById("balanceAmt").textContent = data.balance || "—";
-        document.getElementById("statusBadge").textContent = data.status || "Active";
-        document.getElementById("depositAmt").textContent = data.totalDeposits || "—";
-        document.getElementById("releasedAmt").textContent = data.totalReleased || "—";
-        document.getElementById("notesText").textContent = data.notes || "No remarks.";
+      firebase.initializeApp({
+        apiKey: "AIzaSyCEJnoEF039dGtLzwjINI8skt7scpFIoBM",
+        authDomain: "://firebaseapp.com",
+        projectId: "james-43719",
+        storageBucket: "james-43719.firebasestorage.app",
+        messagingSenderId: "940007956345",
+        appId: "1:940007956345:web:b4d0e2984b50e9fcd799a8"
+      });
 
-        loginCard.style.display = "none";
-        dashboardCard.style.display = "block";
-      } else {
-        errorBox.textContent = "No statement found for UID: " + userCred.user.uid;
-        errorBox.style.display = "block";
-      }
-    } catch (err) {
-      errorBox.textContent = "Error (" + err.code + "): " + err.message;
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+
+      loginBtn.addEventListener("click", async () => {
+        errorBox.style.display = "none";
+        loginBtn.textContent = "Verifying...";
+        loginBtn.disabled = true;
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        try {
+          const userCred = await auth.signInWithEmailAndPassword(email, password);
+          const snap = await db.collection("statements").doc(userCred.user.uid).get();
+
+          if (snap.exists) {
+            const data = snap.data();
+            document.getElementById("holderName").textContent = data.accountHolder || "Escrow Statement";
+            document.getElementById("refId").textContent = data.referenceId || "—";
+            document.getElementById("updatedDate").textContent = data.lastUpdated || "—";
+            document.getElementById("balanceAmt").textContent = data.balance || "—";
+            document.getElementById("statusBadge").textContent = data.status || "Active";
+            document.getElementById("depositAmt").textContent = data.totalDeposits || "—";
+            document.getElementById("releasedAmt").textContent = data.totalReleased || "—";
+            document.getElementById("notesText").textContent = data.notes || "No remarks.";
+
+            document.getElementById("loginCard").style.display = "none";
+            document.getElementById("dashboardCard").style.display = "block";
+          } else {
+            errorBox.textContent = "No statement found for UID: " + userCred.user.uid;
+            errorBox.style.display = "block";
+          }
+        } catch (err) {
+          errorBox.textContent = "Error (" + err.code + "): " + err.message;
+          errorBox.style.display = "block";
+        } finally {
+          loginBtn.textContent = "View Statement";
+          loginBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        await auth.signOut();
+        document.getElementById("dashboardCard").style.display = "none";
+        document.getElementById("loginCard").style.display = "block";
+        document.getElementById("password").value = "";
+      });
+    } catch (loadErr) {
+      errorBox.textContent = "Script error: " + loadErr.message;
       errorBox.style.display = "block";
-    } finally {
-      loginBtn.textContent = "View Statement";
-      loginBtn.disabled = false;
     }
-  });
-
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    await signOut(auth);
-    dashboardCard.style.display = "none";
-    loginCard.style.display = "block";
-    document.getElementById("password").value = "";
-  });
+  })();
 </script>
 </body>
 </html>
