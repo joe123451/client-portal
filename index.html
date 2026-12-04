@@ -1,141 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Escrow Account Statement</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #e9eef5; display: flex; flex-direction: column; min-height: 100vh; }
-    .banner { background: #0b192c; color: #fff; border-bottom: 4px solid #c59b27; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
-    .banner b { font-size: 18px; letter-spacing: 0.5px; }
-    .banner small { color: #cbd5e1; display: block; font-size: 12px; }
-    .wrap { flex: 1; display: flex; justify-content: center; padding: 28px 16px; }
-    .login { background: #fff; border-top: 5px solid #0b192c; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); width: 100%; max-width: 400px; padding: 30px; align-self: center; }
-    input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 5px; margin: 6px 0 14px; }
-    .btn { width: 100%; padding: 11px; background: #0b192c; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
-    .err { background: #fef2f2; color: #b91c1c; padding: 9px; border-radius: 5px; font-size: 13px; margin-bottom: 12px; display: none; }
-    .dash { display: none; width: 100%; max-width: 860px; }
-    .bar { display: flex; justify-content: space-between; margin-bottom: 12px; }
-    .bar button { padding: 7px 14px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
-    .sheet { background: #fff; border: 1px solid #cbd5e1; border-left: 6px solid #0b192c; border-right: 6px solid #0b192c; padding: 36px 40px; font-family: "Times New Roman", serif; position: relative; }
-    .wm { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg); font-size: 68px; font-weight: bold; color: rgba(11,25,44,0.05); font-family: Arial; pointer-events: none; }
-    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-    th, td { border: 1.5px solid #000; padding: 7px 10px; }
-    th { background: #f8fafc; }
-    .ledger td { border-top: none; border-bottom: none; padding: 5px 8px; }
-    .ledger tr.tot td { border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; font-weight: bold; background: #f8fafc; }
-    .c { text-align: center; }
-    .meta { border: 1.5px solid #000; border-top: none; padding: 12px; line-height: 1.6; font-size: 15px; }
-    .terms { margin-top: 16px; font-size: 14px; line-height: 1.5; text-align: justify; }
-    footer { background: #0b192c; color: #cbd5e1; border-top: 3px solid #c59b27; padding: 14px 32px; font-size: 12px; display: flex; justify-content: space-between; }
-    @media print { .banner, footer, .bar { display: none !important; } .wrap { padding: 0; } .sheet { border: none; padding: 10px; } }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Escrow Account Statement</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #e9eef5; display: flex; flex-direction: column; min-height: 100vh; }
+.banner { background: #0b192c; color: #fff; border-bottom: 4px solid #c59b27; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+.banner b { font-size: 18px; letter-spacing: 0.5px; }
+.banner small { color: #cbd5e1; display: block; font-size: 12px; }
+.wrap { flex: 1; display: flex; justify-content: center; padding: 28px 16px; }
+.login { background: #fff; border-top: 5px solid #0b192c; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); width: 100%; max-width: 400px; padding: 30px; align-self: center; }
+input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 5px; margin: 6px 0 14px; }
+.btn { width: 100%; padding: 11px; background: #0b192c; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+.err { background: #fef2f2; color: #b91c1c; padding: 9px; border-radius: 5px; font-size: 13px; margin-bottom: 12px; display: none; }
+.dash { display: none; width: 100%; max-width: 860px; }
+.bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.bar button { padding: 7px 14px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-left: 6px; }
+.sheet { background: #fff; border: 1px solid #cbd5e1; border-left: 6px solid #0b192c; border-right: 6px solid #0b192c; padding: 36px 40px; font-family: "Times New Roman", serif; position: relative; }
+.wm { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg); font-size: 68px; font-weight: bold; color: rgba(11,25,44,0.05); font-family: Arial; pointer-events: none; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { border: 1.5px solid #000; padding: 7px 10px; }
+th { background: #f8fafc; }
+.ledger td { border-top: none; border-bottom: none; padding: 5px 8px; }
+.ledger tr.tot td { border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; font-weight: bold; background: #f8fafc; }
+.c { text-align: center; }
+.meta { border: 1.5px solid #000; border-top: none; padding: 12px; line-height: 1.6; font-size: 15px; }
+.terms { margin-top: 16px; font-size: 14px; line-height: 1.5; text-align: justify; }
+.editing [contenteditable="true"] { outline: 2px dashed #c59b27; background: #fffbeb; }
+footer { background: #0b192c; color: #cbd5e1; border-top: 3px solid #c59b27; padding: 14px 32px; font-size: 12px; display: flex; justify-content: space-between; }
+@media print { .banner, footer, .bar { display: none !important; } .wrap { padding: 0; } .sheet { border: none; padding: 10px; } }
+</style>
 </head>
 <body>
-  <header class="banner">
-    <div><b>WEALTH TRUST ESCROW &amp; CUSTODY</b><small>Commercial Escrow &amp; Fiduciary Services</small></div>
-    <div style="text-align:right;font-size:12.5px;">support@wealthtrustescrow.com<br/>Las Vegas, NV • New York, NY</div>
-  </header>
-
-  <div class="wrap">
-    <div class="login" id="loginCard">
-      <h2 style="margin:0 0 6px;color:#0b192c;">Client Statement Login</h2>
-      <p style="margin:0 0 18px;font-size:13px;color:#64748b;">Enter your Client ID and Password.</p>
-      <div class="err" id="errorBox"></div>
-      <label style="font-size:13px;font-weight:bold;">Client ID (Email)</label>
-      <input type="email" id="email" placeholder="client@example.com" />
-      <label style="font-size:13px;font-weight:bold;">Password</label>
-      <input type="password" id="password" placeholder="••••••••" />
-      <button class="btn" id="loginBtn">View Statement</button>
-    </div>
-
-    <div class="dash" id="dashboardCard">
-      <div class="bar">
-        <span style="font-size:13px;color:#334155;"><b>Official Escrow Account Statement</b></span>
-        <div>
-          <button style="background:#c59b27;color:#0b192c;" onclick="window.print()">Print / Save PDF</button>
-          <button style="background:#334155;color:#fff;margin-left:6px;" id="logoutBtn">Log Out</button>
-        </div>
-      </div>
-
-      <div class="sheet">
-        <div class="wm">WEALTH TRUST</div>
-        <div style="text-align:right;font-family:Arial;font-size:13.5px;margin-bottom:8px;" id="officeLocation">Las Vegas, NV - 89123</div>
-        <h1 style="text-align:center;font-size:24px;text-decoration:underline;margin:0 0 18px;">Account Statement</h1>
-
-        <table>
-          <tr><th style="width:50%;">BORROWER</th><th style="width:50%;">INVESTMENT GROUP</th></tr>
-          <tr>
-            <td style="vertical-align:top;line-height:1.5;"><b id="borrowerName">Mr. Ronald W Kosola</b><br/><span id="borrowerAddress">2250 Lohali Trail, Flagstaff, AZ 86001</span></td>
-            <td style="vertical-align:top;line-height:1.5;"><b id="investmentGroup">Growth Edge Investment US LLC</b><br/><span id="investmentAddress">211 East 47th Street, New York, NY 10017</span></td>
-          </tr>
-        </table>
-
-        <div class="meta">
-          <div><b>Escrow Generation Date:</b> <span id="generationDate">August 16th, 2022</span></div>
-          <div><b>Customer ID:</b> <span id="customerId">153017</span></div>
-          <div><b>Account No:</b> <span id="accountNo">381115249</span></div>
-          <div><b>Account Type:</b> <span id="accountType">Escrow</span></div>
-          <div><b>Currency:</b> <span id="currency">USD</span></div>
-          <div><b>Effective Available Balance: <span id="availableBalance">45,150 USD</span></b></div>
-        </div>
-
-        <table class="ledger">
-          <tr><th>Date</th><th>Particulars</th><th>Ref. No</th><th>Withdrawal</th><th>Deposit</th><th>Balance</th></tr>
-          <tr><td class="c">08/17/2022</td><td>Loan Amount</td><td class="c">137370531</td><td></td><td class="c"><b>$40,000.00</b></td><td class="c"><b>$40,000.00</b></td></tr>
-          <tr><td class="c">08/18/2022</td><td>Closing Cost</td><td class="c">747357942</td><td></td><td class="c"><b>$2,000.00</b></td><td class="c"><b>$42,000.00</b></td></tr>
-          <tr><td class="c">08/19/2022</td><td>Funding</td><td class="c">548926314</td><td class="c"><b>$42,000.00</b></td><td></td><td class="c"><b>NIL</b></td></tr>
-          <tr><td class="c">09/21/2022</td><td>Tax 6.3%</td><td class="c">168254892</td><td></td><td class="c"><b>$1,500.00</b></td><td class="c"><b>$43,500.00</b></td></tr>
-          <tr><td class="c">10/18/2022</td><td>Transfer Charges</td><td class="c">223458541</td><td></td><td class="c"><b>$1,650.00</b></td><td class="c"><b>$45,150.00</b></td></tr>
-          <tr class="tot"><td></td><td class="c">TOTAL</td><td></td><td></td><td></td><td class="c" id="totalBalance">$45,150.00</td></tr>
-        </table>
-
-        <div class="terms">
-          <p>All drafts drawn upon the Escrow Account shall be made only by presentation of the proper document of declaration as described above. Your bank can only terminate this Escrow Account only after giving the <span id="termsGroup">Growth Edge Investment</span> at least 90 days written notice of termination.</p>
-          <p>The Escrow Account shall remain in existence as long as obligation remains under the referenced Agreement. <b id="termsBorrower">Mr. Ronald W Kosola</b> shall not be allowed to withdraw any principal from the Escrow Account without the written consent of Growth Edge Investment. These funds have been deposited in connection with the Contract papers signed by both parties Borrower and the Investment groups/Investors.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer><span>&copy; 2026 Wealth Trust Escrow &amp; Custody LLC</span><span>256-Bit Encrypted Client Portal</span></footer>
-
+<header class="banner">
+<div><b class="editable">WEALTH TRUST ESCROW &amp; CUSTODY</b><small class="editable">Commercial Escrow &amp; Fiduciary Services</small></div>
+<div style="text-align:right;font-size:12.5px;" class="editable">support@wealthtrustescrow.com<br/>Las Vegas, NV • New York, NY</div>
+</header>
+<div class="wrap">
+<div class="login" id="loginCard">
+<h2 style="margin:0 0 6px;color:#0b192c;">Client Statement Login</h2>
+<p style="margin:0 0 18px;font-size:13px;color:#64748b;">Enter your Client ID and Password.</p>
+<div class="err" id="errorBox"></div>
+<label style="font-size:13px;font-weight:bold;">Client ID (Email)</label>
+<input type="email" id="email" placeholder="client@example.com" />
+<label style="font-size:13px;font-weight:bold;">Password</label>
+<input type="password" id="password" placeholder="••••••••" />
+<button class="btn" id="loginBtn" onclick="doLogin()">View Statement</button>
+</div>
+<div class="dash" id="dashboardCard">
+<div class="bar">
+<span style="font-size:13px;color:#334155;"><b>Official Escrow Account Statement</b></span>
+<div>
+<button style="background:#16a34a;color:#fff;" id="editBtn" onclick="toggleEdit()">Edit Visuals</button>
+<button style="background:#c59b27;color:#0b192c;" onclick="window.print()">Print / Save PDF</button>
+<button style="background:#334155;color:#fff;" onclick="doLogout()">Log Out</button>
+</div>
+</div>
+<div class="sheet" id="sheetArea">
+<div class="wm">WEALTH TRUST</div>
+<div style="text-align:right;font-family:Arial;font-size:13.5px;margin-bottom:8px;" class="editable">Las Vegas, NV - 89123</div>
+<h1 style="text-align:center;font-size:24px;text-decoration:underline;margin:0 0 18px;" class="editable">Account Statement</h1>
+<table>
+<tr><th style="width:50%;">BORROWER</th><th style="width:50%;">INVESTMENT GROUP</th></tr>
+<tr>
+<td style="vertical-align:top;line-height:1.5;" class="editable"><b>Mr. Ronald W Kosola</b><br/>2250 Lohali Trail, Flagstaff, AZ 86001</td>
+<td style="vertical-align:top;line-height:1.5;" class="editable"><b>Growth Edge Investment US LLC</b><br/>211 East 47th Street, New York, NY 10017</td>
+</tr>
+</table>
+<div class="meta editable">
+<div><b>Escrow Generation Date:</b> August 16th, 2022</div>
+<div><b>Customer ID:</b> 153017</div>
+<div><b>Account No:</b> 381115249</div>
+<div><b>Account Type:</b> Escrow</div>
+<div><b>Currency:</b> USD</div>
+<div><b>Effective Available Balance: 45,150 USD</b></div>
+</div>
+<table class="ledger">
+<tr><th>Date</th><th>Particulars</th><th>Ref. No</th><th>Withdrawal</th><th>Deposit</th><th>Balance</th></tr>
+<tr><td class="c editable">08/17/2022</td><td class="editable">Loan Amount</td><td class="c editable">137370531</td><td class="c editable"></td><td class="c editable"><b>$40,000.00</b></td><td class="c editable"><b>$40,000.00</b></td></tr>
+<tr><td class="c editable">08/18/2022</td><td class="editable">Closing Cost</td><td class="c editable">747357942</td><td class="c editable"></td><td class="c editable"><b>$2,000.00</b></td><td class="c editable"><b>$42,000.00</b></td></tr>
+<tr><td class="c editable">08/19/2022</td><td class="editable">Funding</td><td class="c editable">548926314</td><td class="c editable"><b>$42,000.00</b></td><td class="c editable"></td><td class="c editable"><b>NIL</b></td></tr>
+<tr><td class="c editable">09/21/2022</td><td class="editable">Tax 6.3%</td><td class="c editable">168254892</td><td class="c editable"></td><td class="c editable"><b>$1,500.00</b></td><td class="c editable"><b>$43,500.00</b></td></tr>
+<tr><td class="c editable">10/18/2022</td><td class="editable">Transfer Charges</td><td class="c editable">223458541</td><td class="c editable"></td><td class="c editable"><b>$1,650.00</b></td><td class="c editable"><b>$45,150.00</b></td></tr>
+<tr class="tot"><td></td><td class="c">TOTAL</td><td></td><td></td><td></td><td class="c editable">$45,150.00</td></tr>
+</table>
+<div class="terms editable">
+<p>All drafts drawn upon the Escrow Account shall be made only by presentation of the proper document of declaration as described above. Your bank can only terminate this Escrow Account only after giving the Growth Edge Investment at least 90 days written notice of termination.</p>
+<p>The Escrow Account shall remain in existence as long as obligation remains under the referenced Agreement. <b>Mr. Ronald W Kosola</b> shall not be allowed to withdraw any principal from the Escrow Account without the written consent of Growth Edge Investment. These funds have been deposited in connection with the Contract papers signed by both parties Borrower and the Investment groups/Investors.</p>
+</div>
+</div>
+</div>
+</div>
+<footer><span>&copy; 2026 Wealth Trust Escrow &amp; Custody LLC</span><span>256-Bit Encrypted Client Portal</span></footer>
 <script>
-  const API_KEY = "AIzaSyCEJnoEFO39dGtLzwjINI8skt7scpFIoBM";
-  const PROJECT_ID = "james-43719";
-  const proto = ["ht","tps","://"].join("");
-  const authHost = ["identitytoolkit","googleapis","com"].join(".");
-  const dbHost = ["firestore","googleapis","com"].join(".");
-  const loginBtn = document.getElementById("loginBtn");
-  const errorBox = document.getElementById("errorBox");
-
-  loginBtn.addEventListener("click", async () => {
-    errorBox.style.display = "none";
-    loginBtn.textContent = "Verifying...";
-    loginBtn.disabled = true;
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    try {
-      const authRes = await fetch(proto + authHost + "/v1/accounts:signInWithPassword?key=" + API_KEY, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, returnSecureToken: true })
-      });
-      const authData = await authRes.json();
-      if (!authRes.ok) throw new Error(authData.error?.message || "Invalid login");
-
-      const docPath = ["v1","projects",PROJECT_ID,"databases","(default)","documents","statements",authData.localId].join("/");
-      const docRes = await fetch(proto + dbHost + "/" + docPath, { headers: { "Authorization": "Bearer " + authData.idToken } });
-      const docData = await docRes.json();
-      if (!docRes.ok || !docData.fields) throw new Error(docData.error?.message || "Record not found");
-
-      const f = docData.fields;
-      const set = (id, key) => { if (f[key]?.stringValue) document.getElementById(id).textContent = f[key].stringValue.trim(); };
-      ["officeLocation","borrowerName","borrowerAddress","investmentGroup","investmentAddress","generationDate","customerId","accountNo","accountType","currency","availableBalance","totalBalance"].forEach(k => set(k, k));
-      set("termsBorrower", "borrowerName");
-      set("termsGroup", "investmentGroup");
-
-      document.getElementById("loginCard").style.display = "none";
-      document.getElementById("dashboardCard").style.display = "block";
-    } catch (err) {
+const API_KEY = "AIzaSyCEJnoEFO39dGtLzwjINI8skt7scpFIoBM";
+const PROJECT_ID = "james-43719";
+let sessionToken = "", sessionUid = "", isEditing = false;
+function buildAuthUrl() { return "https://" + ["identitytoolkit","googleapis","com"].join(".") + "/v1/accounts:signInWithPassword?key=" + API_KEY; }
+function buildDocUrl(uid) { return "https://" + ["firestore","googleapis","com"].join(".") + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/statements/" + uid; }
+async function doLogin() {
+  const err = document.getElementById("errorBox"), btn = document.getElementById("loginBtn");
+  err.style.display = "none"; btn.textContent = "Verifying..."; btn.disabled = true;
+  try {
+    const aRes = await fetch(buildAuthUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: document.getElementById("email").value.trim(), password: document.getElementById("password").value, returnSecureToken: true }) });
+    const aData = await aRes.json();
+    if (!aRes.ok) throw new Error(aData.error ? aData.error.message : "Invalid login");
+    sessionToken = aData.idToken; sessionUid = aData.localId;
+    const dRes = await fetch(buildDocUrl(sessionUid), { headers: { "Authorization": "Bearer " + sessionToken } });
+    const dData = await dRes.json();
+    if (!dRes.ok) throw new Error(dData.error ? dData.error.message : "Record not found");
+    if (dData.fields && dData.fields.savedHtml && dData.fields.savedHtml.stringValue) document.getElementById("sheetArea").innerHTML = dData.fields.savedHtml.stringValue;
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("dashboardCard").style.display = "block";
+  } catch (e) { err.textContent = "Login failed: " + e.message; err.style.display = "block"; }
+  finally { btn.textContent = "View Statement"; btn.disabled = false; }
+}
+async function toggleEdit() {
+  const btn = document.getElementById("editBtn"), items = document.querySelectorAll(".editable");
+  if (!isEditing) {
+    isEditing = true; document.body.classList.add("editing");
+    items.forEach(el => el.setAttribute("contenteditable", "true"));
+    btn.textContent = "Save Changes"; btn.style.background = "#dc2626";
+  } else {
+    isEditing = false; document.body.classList.remove("editing");
+    items.forEach(el => el.removeAttribute("contenteditable"));
+    btn.textContent = "Saving...";
+    await fetch(buildDocUrl(sessionUid) + "?updateMask.fieldPaths=savedHtml", { method: "PATCH", headers: { "Authorization": "Bearer " + sessionToken, "Content-Type": "application/json" }, body: JSON.stringify({ fields: { savedHtml: { stringValue: document.getElementById("sheetArea").innerHTML } } }) });
+    btn.textContent = "Saved!"; setTimeout(() => { btn.textContent = "Edit Visuals"; btn.style.background = "#16a34a"; }, 1500);
+  }
+}
+function doLogout() { document.getElementById("dashboardCard").style.display = "none"; document.getElementById("loginCard").style.display = "block"; document.getElementById("password").value = ""; }
+</script>
+</body>
+</html>
