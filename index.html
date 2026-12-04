@@ -43,7 +43,6 @@
 </header>
 
 <main>
-  <!-- LOGIN VIEW -->
   <div class="card" id="loginCard">
     <h2>Client Statement Login</h2>
     <p class="sub">Enter the Client ID and Password provided to you.</p>
@@ -55,7 +54,6 @@
     <button id="loginBtn">View Statement</button>
   </div>
 
-  <!-- STATEMENT DASHBOARD VIEW -->
   <div class="card dashboard" id="dashboardCard">
     <div class="top-bar">
       <div>
@@ -113,9 +111,13 @@
   const loginCard = document.getElementById("loginCard");
   const dashboardCard = document.getElementById("dashboardCard");
   const errorBox = document.getElementById("errorBox");
+  const loginBtn = document.getElementById("loginBtn");
 
-  document.getElementById("loginBtn").addEventListener("click", async () => {
+  loginBtn.addEventListener("click", async () => {
     errorBox.style.display = "none";
+    loginBtn.textContent = "Verifying...";
+    loginBtn.disabled = true;
+
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
@@ -137,12 +139,15 @@
         loginCard.style.display = "none";
         dashboardCard.style.display = "block";
       } else {
-        errorBox.textContent = "Statement record not found.";
+        errorBox.textContent = "No statement found for UID: " + userCred.user.uid;
         errorBox.style.display = "block";
       }
     } catch (err) {
-      errorBox.textContent = "Invalid ID or password. Please check and try again.";
+      errorBox.textContent = "Error (" + err.code + "): " + err.message;
       errorBox.style.display = "block";
+    } finally {
+      loginBtn.textContent = "View Statement";
+      loginBtn.disabled = false;
     }
   });
 
